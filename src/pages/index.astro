@@ -1,0 +1,30 @@
+---
+import {Image, getImage} from "astro:assets";
+import rick from "/src/assets/rick-astley.png"
+import {Unoptimized, Optimized} from "../react/Test.tsx"
+
+const optimized = await getImage({
+	src: rick,
+	width: 720,
+	height: 405,
+	format: 'webp',
+});
+---
+
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Astro</title>
+	</head>
+	<body>
+		<h1>Optimized Astro</h1>
+		<Image src={rick} alt="rick" loading="eager"></Image>
+		<h1>Unoptimized React</h1>
+		<Unoptimized/>
+		<h1>Optimized React</h1>
+		<Optimized image={optimized}/>
+	</body>
+</html>
